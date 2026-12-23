@@ -52,7 +52,10 @@ def main() -> None:
         page.insert_text((page_rect.width / 2 - 60, page_rect.height - 30), f"CERFA Masse 1.0.0 - page {number} / {total}",
                          fontsize=8, color=(0.4, 0.4, 0.4))
     doc.set_metadata({"title": "CERFA Masse - Manuel utilisateur", "author": "CERFA Masse"})
-    doc.saveIncr()
+    compact = TARGET.with_suffix(".tmp")
+    doc.save(str(compact), garbage=4, deflate=True)
+    doc.close()
+    compact.replace(TARGET)
     print(f"{TARGET} ({total} pages)")
 
 
