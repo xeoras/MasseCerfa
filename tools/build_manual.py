@@ -46,16 +46,14 @@ def main() -> None:
         writer.end_page()
     writer.close()
 
-    doc = pymupdf.open(str(TARGET))
+    doc = pymupdf.open(stream=TARGET.read_bytes())
     total = len(doc)
     for number, page in enumerate(doc, start=1):
         page.insert_text((page_rect.width / 2 - 60, page_rect.height - 30), f"CERFA Masse 1.0.0 - page {number} / {total}",
                          fontsize=8, color=(0.4, 0.4, 0.4))
     doc.set_metadata({"title": "CERFA Masse - Manuel utilisateur", "author": "CERFA Masse"})
-    compact = TARGET.with_suffix(".tmp")
-    doc.save(str(compact), garbage=4, deflate=True)
+    doc.save(str(TARGET), garbage=4, deflate=True)
     doc.close()
-    compact.replace(TARGET)
     print(f"{TARGET} ({total} pages)")
 
 
