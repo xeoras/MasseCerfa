@@ -4,6 +4,7 @@ Usage : python tools/build_manual.py   (dépendance de développement : markdown
 """
 from __future__ import annotations
 
+import io
 from pathlib import Path
 
 import markdown
@@ -37,7 +38,8 @@ def main() -> None:
     page_rect = pymupdf.paper_rect("a4")
     content = page_rect + (50, 50, -50, -55)
 
-    writer = pymupdf.DocumentWriter(str(TARGET))
+    buffer = io.BytesIO()
+    writer = pymupdf.DocumentWriter(buffer)
     more = 1
     while more:
         device = writer.begin_page(page_rect)
@@ -46,7 +48,7 @@ def main() -> None:
         writer.end_page()
     writer.close()
 
-    doc = pymupdf.open(stream=TARGET.read_bytes())
+    doc = pymupdf.open(stream=buffer.getvalue())
     total = len(doc)
     for number, page in enumerate(doc, start=1):
         page.insert_text((page_rect.width / 2 - 60, page_rect.height - 30), f"CERFA Masse 1.0.0 - page {number} / {total}",
