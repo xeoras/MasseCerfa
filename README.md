@@ -4,6 +4,11 @@ Application Windows **autonome** (un seul `CerfaMasse.exe`, aucun prérequis) qu
 par ligne d'un fichier Excel** (attestation simplifiée TVA 10 % - travaux, ex. climatisation).
 100 % local et hors ligne : aucune donnée ne quitte le poste (RGPD), aucun appel réseau.
 
+![Écran principal de CERFA Masse](docs/img/06_resultat.png)
+
+📘 **[Manuel utilisateur détaillé](docs/MANUEL_UTILISATEUR.md)** (avec captures) - également en PDF dans les
+[releases](https://github.com/xeoras/MasseCerfa/releases/latest) (`CerfaMasse_Manuel_Utilisateur.pdf`).
+
 ## Utilisation (opérateur)
 
 1. **Excel** : « Choisir… » puis l'onglet. « Créer un Excel d'exemple… » génère un classeur prêt à remplir
@@ -91,6 +96,8 @@ python -m venv .venv
 .\.venv\Scripts\python -m pytest tests -q                       # tests
 .\.venv\Scripts\python tools\make_test_data.py                  # jeu de test -> jeu_de_test\
 .\.venv\Scripts\python tools\generate_default_profile.py        # régénère le profil depuis le PDF officiel
+.\.venv\Scripts\python tools\make_screenshots.py                # régénère les captures docs\img (Windows, écran réel)
+.\.venv\Scripts\python tools\build_manual.py                    # manuel PDF depuis docs\MANUEL_UTILISATEUR.md
 ```
 
 **Jeu de test** (`jeu_de_test\`) : `clients_test.xlsx` (5 lignes valides dont un doublon de nom et un nom à caractères

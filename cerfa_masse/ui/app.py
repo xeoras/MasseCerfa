@@ -130,11 +130,12 @@ class MainWindow(ctk.CTk):
         self.btn_out = ctk.CTkButton(s4, text="Choisir…", width=100, command=self._pick_out)
         self.btn_out.grid(row=1, column=3, padx=(3, 10))
         ctk.CTkLabel(s4, text="Nom des fichiers :").grid(row=2, column=0, sticky="w", padx=(10, 4), pady=3)
-        ctk.CTkEntry(s4, textvariable=self.pattern_var).grid(row=2, column=1, sticky="ew", padx=(0, 6), pady=3)
-        ctk.CTkLabel(s4, text="{Nom}, {ligne}… (en-têtes Excel)", text_color="gray50").grid(
-            row=2, column=2, columnspan=2, sticky="w", padx=(0, 10))
+        ctk.CTkEntry(s4, textvariable=self.pattern_var).grid(row=2, column=1, columnspan=2, sticky="ew", padx=(0, 6), pady=3)
+        ctk.CTkLabel(
+            s4, text="Variables : {Nom}, {Prénom}, {ligne}… (tout en-tête de colonne Excel entre accolades)",
+            text_color="gray50", anchor="w").grid(row=3, column=1, columnspan=3, sticky="w", pady=(0, 2))
         opts = ctk.CTkFrame(s4, fg_color="transparent")
-        opts.grid(row=3, column=0, columnspan=6, sticky="w", padx=6, pady=(0, 6))
+        opts.grid(row=4, column=0, columnspan=6, sticky="w", padx=6, pady=(0, 6))
         self.chk_flatten = ctk.CTkCheckBox(opts, text="Aplatir les PDF en sortie (non modifiables)", variable=self.flatten_var)
         self.chk_flatten.pack(side="left", padx=6)
         self.chk_overwrite = ctk.CTkCheckBox(opts, text="Écraser les fichiers existants (sinon suffixe _2, _3…)", variable=self.overwrite_var)
