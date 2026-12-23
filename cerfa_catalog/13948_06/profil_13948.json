@@ -1,0 +1,633 @@
+{
+  "version": 1,
+  "name": "CERFA 13948*06 - Attestation simplifiée TVA 10 % (climatisation)",
+  "cerfa": "13948_06",
+  "excel": {
+    "header_row": 1
+  },
+  "output": {
+    "name_pattern": "CERFA_13948_{Nom}.pdf",
+    "pages": [
+      0,
+      1
+    ]
+  },
+  "style": {
+    "font_size": 10.0
+  },
+  "groups": [
+    {
+      "id": "nature_local",
+      "label": "Nature du local (cadre 2)",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "travaux_dans",
+      "label": "Les travaux sont réalisés dans (cadre 2)",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "qualite",
+      "label": "Qualité du déclarant (cadre 2)",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "second_oeuvre",
+      "label": "Éléments de second oeuvre affectés (cadre 3, 5 maximum)",
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "fields": [
+    {
+      "id": "nom",
+      "label": "Nom",
+      "type": "text",
+      "column": "Nom",
+      "required": true,
+      "acro": "a1",
+      "page": 0,
+      "rect": [
+        77.84,
+        164.6,
+        269.42,
+        177.7
+      ]
+    },
+    {
+      "id": "prenom",
+      "label": "Prénom",
+      "type": "text",
+      "column": "Prénom",
+      "required": true,
+      "acro": "a2",
+      "page": 0,
+      "rect": [
+        310.77,
+        163.93,
+        519.94,
+        177.03
+      ]
+    },
+    {
+      "id": "adresse",
+      "label": "Adresse",
+      "type": "text",
+      "column": "Adresse",
+      "required": true,
+      "acro": "a3",
+      "page": 0,
+      "rect": [
+        89.87,
+        175.09,
+        269.28,
+        188.19
+      ]
+    },
+    {
+      "id": "code_postal",
+      "label": "Code postal",
+      "type": "zip",
+      "column": "Code postal",
+      "required": true,
+      "acro": "a5",
+      "page": 0,
+      "rect": [
+        324.74,
+        175.49,
+        361.72,
+        188.59
+      ],
+      "max_len": 5
+    },
+    {
+      "id": "commune",
+      "label": "Commune",
+      "type": "text",
+      "column": "Commune",
+      "required": true,
+      "acro": "a4",
+      "page": 0,
+      "rect": [
+        403.76,
+        175.5,
+        536.65,
+        188.6
+      ]
+    },
+    {
+      "id": "local_maison",
+      "label": "Maison ou immeuble individuel",
+      "type": "checkbox",
+      "column": "Maison ou immeuble individuel",
+      "required": true,
+      "group": "nature_local",
+      "acro": "cac1",
+      "acro_on": "1",
+      "page": 0,
+      "rect": [
+        57.61,
+        239.6,
+        64.01,
+        246.1
+      ]
+    },
+    {
+      "id": "local_collectif",
+      "label": "Immeuble collectif",
+      "type": "checkbox",
+      "column": "Immeuble collectif",
+      "required": true,
+      "group": "nature_local",
+      "acro": "cac1",
+      "acro_on": "2",
+      "page": 0,
+      "rect": [
+        242.04,
+        239.52,
+        248.44,
+        246.02
+      ]
+    },
+    {
+      "id": "local_appartement",
+      "label": "Appartement individuel",
+      "type": "checkbox",
+      "column": "Appartement individuel",
+      "required": true,
+      "group": "nature_local",
+      "acro": "cac1",
+      "acro_on": "3",
+      "page": 0,
+      "rect": [
+        383.85,
+        239.45,
+        390.25,
+        245.96
+      ]
+    },
+    {
+      "id": "local_autre",
+      "label": "Autre local d'habitation",
+      "type": "checkbox",
+      "column": "Autre local d'habitation",
+      "required": true,
+      "group": "nature_local",
+      "acro": "cac1",
+      "acro_on": "4",
+      "page": 0,
+      "rect": [
+        57.61,
+        250.18,
+        64.01,
+        256.69
+      ]
+    },
+    {
+      "id": "local_autre_precision",
+      "label": "Autre local - précision",
+      "type": "text",
+      "column": "Autre local - précision",
+      "required": true,
+      "required_if": "local_autre",
+      "acro": "a5a",
+      "page": 0,
+      "rect": [
+        277.12,
+        246.85,
+        484.15,
+        260.41
+      ]
+    },
+    {
+      "id": "dans_habitation",
+      "label": "Travaux dans un local d'habitation (exclusif ou principal)",
+      "type": "checkbox",
+      "column": "Local à usage d'habitation",
+      "required": true,
+      "group": "travaux_dans",
+      "acro": "cac2",
+      "acro_on": "1",
+      "page": 0,
+      "rect": [
+        57.61,
+        270.86,
+        64.01,
+        277.36
+      ]
+    },
+    {
+      "id": "dans_pieces",
+      "label": "Travaux dans des pièces d'habitation (local < 50 %)",
+      "type": "checkbox",
+      "column": "Pièces d'habitation",
+      "required": true,
+      "group": "travaux_dans",
+      "acro": "cac2",
+      "acro_on": "2",
+      "page": 0,
+      "rect": [
+        57.61,
+        281.3,
+        64.01,
+        287.8
+      ]
+    },
+    {
+      "id": "dans_parties_communes",
+      "label": "Travaux dans des parties communes",
+      "type": "checkbox",
+      "column": "Parties communes",
+      "required": true,
+      "group": "travaux_dans",
+      "acro": "cac2",
+      "acro_on": "3",
+      "page": 0,
+      "rect": [
+        57.61,
+        291.48,
+        64.01,
+        297.98
+      ]
+    },
+    {
+      "id": "milliemes",
+      "label": "Parties communes - millièmes",
+      "type": "text",
+      "column": "Millièmes",
+      "required": true,
+      "required_if": "dans_parties_communes",
+      "acro": "a6",
+      "page": 0,
+      "rect": [
+        485.21,
+        288.58,
+        532.77,
+        299.98
+      ]
+    },
+    {
+      "id": "dans_local_transforme",
+      "label": "Local antérieurement autre qu'habitation, transformé",
+      "type": "checkbox",
+      "column": "Local transformé en habitation",
+      "required": true,
+      "group": "travaux_dans",
+      "acro": "cac2",
+      "acro_on": "4",
+      "page": 0,
+      "rect": [
+        57.69,
+        312.26,
+        64.09,
+        318.76
+      ]
+    },
+    {
+      "id": "adresse_travaux",
+      "label": "Adresse des travaux",
+      "type": "text",
+      "column": "Adresse des travaux",
+      "required": true,
+      "acro": "a7",
+      "page": 0,
+      "rect": [
+        92.34,
+        318.61,
+        254.54,
+        332.58
+      ]
+    },
+    {
+      "id": "commune_travaux",
+      "label": "Commune des travaux",
+      "type": "text",
+      "column": "Commune des travaux",
+      "required": true,
+      "acro": "a8",
+      "page": 0,
+      "rect": [
+        293.76,
+        319.01,
+        404.46,
+        332.58
+      ]
+    },
+    {
+      "id": "code_postal_travaux",
+      "label": "Code postal des travaux",
+      "type": "zip",
+      "column": "Code postal des travaux",
+      "required": true,
+      "acro": "a9",
+      "page": 0,
+      "rect": [
+        454.42,
+        318.48,
+        488.51,
+        332.45
+      ],
+      "max_len": 5
+    },
+    {
+      "id": "qualite_proprietaire",
+      "label": "Propriétaire",
+      "type": "checkbox",
+      "column": "Propriétaire",
+      "required": true,
+      "group": "qualite",
+      "acro": "cac3",
+      "acro_on": "1",
+      "page": 0,
+      "rect": [
+        106.72,
+        332.87,
+        113.12,
+        339.37
+      ]
+    },
+    {
+      "id": "qualite_locataire",
+      "label": "Locataire",
+      "type": "checkbox",
+      "column": "Locataire",
+      "required": true,
+      "group": "qualite",
+      "acro": "cac3",
+      "acro_on": "2",
+      "page": 0,
+      "rect": [
+        171.18,
+        332.9,
+        177.5,
+        339.24
+      ]
+    },
+    {
+      "id": "qualite_autre",
+      "label": "Autre qualité",
+      "type": "checkbox",
+      "column": "Autre qualité",
+      "required": true,
+      "group": "qualite",
+      "acro": "cac3",
+      "acro_on": "3",
+      "page": 0,
+      "rect": [
+        242.13,
+        332.78,
+        248.54,
+        339.28
+      ]
+    },
+    {
+      "id": "qualite_autre_precision",
+      "label": "Autre qualité - précision",
+      "type": "text",
+      "column": "Autre qualité - précision",
+      "required": true,
+      "required_if": "qualite_autre",
+      "acro": "a10",
+      "page": 0,
+      "rect": [
+        360.9,
+        329.4,
+        476.95,
+        343.03
+      ]
+    },
+    {
+      "id": "t_gros_oeuvre",
+      "label": "N'affectent ni fondations, ni éléments porteurs, ni façades",
+      "type": "checkbox",
+      "column": "Pas d'impact gros oeuvre",
+      "required": true,
+      "acro": "cac4",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        57.66,
+        400.92,
+        64.17,
+        407.48
+      ]
+    },
+    {
+      "id": "t_second_oeuvre",
+      "label": "N'affectent pas plus de 5 des 6 éléments de second oeuvre",
+      "type": "checkbox",
+      "column": "Max 5 éléments second oeuvre",
+      "required": true,
+      "acro": "cac5",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        57.66,
+        423.44,
+        64.17,
+        429.99
+      ]
+    },
+    {
+      "id": "so_planchers",
+      "label": "Second oeuvre : planchers non porteurs",
+      "type": "checkbox",
+      "column": "Planchers",
+      "required": true,
+      "group": "second_oeuvre",
+      "acro": "cac6",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        273.97,
+        436.63,
+        280.64,
+        443.25
+      ]
+    },
+    {
+      "id": "so_huisseries",
+      "label": "Second oeuvre : huisseries extérieures",
+      "type": "checkbox",
+      "column": "Huisseries extérieures",
+      "required": true,
+      "group": "second_oeuvre",
+      "acro": "cac7",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        96.65,
+        447.12,
+        103.43,
+        454.0
+      ]
+    },
+    {
+      "id": "so_cloisons",
+      "label": "Second oeuvre : cloisons intérieures",
+      "type": "checkbox",
+      "column": "Cloisons intérieures",
+      "required": true,
+      "group": "second_oeuvre",
+      "acro": "cac8",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        191.42,
+        446.88,
+        197.99,
+        453.66
+      ]
+    },
+    {
+      "id": "so_sanitaires",
+      "label": "Second oeuvre : installations sanitaires et plomberie",
+      "type": "checkbox",
+      "column": "Installations sanitaires et plomberie",
+      "required": true,
+      "group": "second_oeuvre",
+      "acro": "cac9",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        277.92,
+        446.98,
+        284.49,
+        453.54
+      ]
+    },
+    {
+      "id": "so_electricite",
+      "label": "Second oeuvre : installations électriques",
+      "type": "checkbox",
+      "column": "Installations électriques",
+      "required": true,
+      "group": "second_oeuvre",
+      "acro": "cac10",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        438.71,
+        446.91,
+        445.5,
+        453.41
+      ]
+    },
+    {
+      "id": "so_chauffage",
+      "label": "Second oeuvre : système de chauffage",
+      "type": "checkbox",
+      "column": "Système de chauffage",
+      "required": true,
+      "group": "second_oeuvre",
+      "acro": "cac11",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        57.66,
+        457.4,
+        64.33,
+        463.96
+      ]
+    },
+    {
+      "id": "t_surface",
+      "label": "Pas d'augmentation de surface de plancher > 10 %",
+      "type": "checkbox",
+      "column": "Surface plancher < 10 %",
+      "required": true,
+      "acro": "cac12",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        57.66,
+        483.2,
+        63.92,
+        489.75
+      ]
+    },
+    {
+      "id": "t_surelevation",
+      "label": "Pas de surélévation ni addition de construction",
+      "type": "checkbox",
+      "column": "Pas de surélévation",
+      "required": true,
+      "acro": "cac13",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        57.66,
+        496.52,
+        64.09,
+        503.08
+      ]
+    },
+    {
+      "id": "t_energie",
+      "label": "Travaux d'amélioration de la qualité énergétique",
+      "type": "checkbox",
+      "column": "Qualité énergétique",
+      "required": true,
+      "acro": "cac14",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        57.66,
+        509.98,
+        64.17,
+        516.54
+      ]
+    },
+    {
+      "id": "t_induits",
+      "label": "Travaux induits indissociablement liés",
+      "type": "checkbox",
+      "column": "Travaux induits",
+      "required": true,
+      "acro": "cac15",
+      "acro_on": "Oui",
+      "page": 0,
+      "rect": [
+        57.54,
+        554.28,
+        63.95,
+        560.79
+      ]
+    },
+    {
+      "id": "lieu",
+      "label": "Fait à",
+      "type": "text",
+      "column": "Lieu",
+      "required": true,
+      "acro": "a11",
+      "page": 1,
+      "rect": [
+        261.47,
+        196.35,
+        374.6,
+        208.63
+      ]
+    },
+    {
+      "id": "date",
+      "label": "Date (le)",
+      "type": "date",
+      "column": "Date",
+      "default": "today",
+      "required": true,
+      "acro": "a12",
+      "page": 1,
+      "rect": [
+        397.61,
+        196.35,
+        452.68,
+        208.63
+      ],
+      "max_len": 10
+    }
+  ]
+}
